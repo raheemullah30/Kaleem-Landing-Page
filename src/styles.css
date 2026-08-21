@@ -115,27 +115,14 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
   min-width: max-content;
   min-height: 44px;
 }
 
-.brand-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid rgb(213 170 99 / 70%);
-  border-radius: 50%;
-  background: #0f1112;
-  color: var(--gold-light);
-  font: 800 12px Georgia, serif;
-  letter-spacing: .06em;
-}
-
-.brand strong {
-  color: #fff8ea;
-  font: 600 24px Georgia, serif;
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }
 
 nav {
@@ -1359,13 +1346,9 @@ dialog img {
     height: 64px;
   }
 
-  .brand strong {
-    font-size: 17px;
-  }
-
-  .brand-mark {
-    width: 35px;
-    height: 35px;
+  .brand-logo {
+    width: 54px;
+    height: 54px;
   }
 
   .nav-instagram {
@@ -1517,8 +1500,9 @@ dialog img {
 }
 
 @media (max-width: 390px) {
-  .brand strong {
-    font-size: 15px;
+  .brand-logo {
+    width: 50px;
+    height: 50px;
   }
 
   .top-book {

@@ -48,7 +48,7 @@ if (missingReferences.length) failures.push(`Missing local references: ${missing
 if (missingDimensions.length) failures.push(`${missingDimensions.length} content images lack dimensions`);
 if (missingAltText.length) failures.push(`${missingAltText.length} content images lack descriptive alt text`);
 if (embeddedMedia) failures.push(`${embeddedMedia} image/video data URIs remain`);
-if (eagerImages.length !== 2) failures.push(`Expected 2 eager hero images, found ${eagerImages.length}`);
+if (eagerImages.length !== 3) failures.push(`Expected the logo and 2 hero images to load eagerly, found ${eagerImages.length}`);
 if (!lazyImages.length) failures.push('No lazy-loaded images found');
 if (!/<style id="critical-css">/.test(html)) failures.push('Critical CSS is not inline');
 if ((!javascriptAsset && !inlineAppJavascript) || javascriptBytes > 10_000) failures.push(`JavaScript bundle is missing or too large: ${javascriptBytes} bytes`);
