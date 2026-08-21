@@ -1,0 +1,23 @@
+{
+  "name": "kaleem-landing-page",
+  "version": "1.0.0",
+  "description": "Performance-focused Alhabibi Alhabibi product landing page",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/optimize-build-output.mjs",
+    "preview": "vite preview",
+    "optimize:assets": "node scripts/migrate-single-file.mjs",
+    "verify": "npm run build && node scripts/verify-build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "lighthouse": "^13.4.1",
+    "sharp": "^0.35.3",
+    "vite": "^8.2.2"
+  }
+}
