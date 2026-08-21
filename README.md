@@ -11,6 +11,7 @@ Performance-focused static product landing page built with Vite and esbuild CSS 
 │   ├── images/                # Resized and optimized WebP product images
 │   └── media/                 # Product video
 ├── scripts/
+│   ├── import-additional-images.mjs # Real-photo resize/WebP importer
 │   ├── migrate-single-file.mjs   # Optional one-time asset migration tool
 │   ├── optimize-build-output.mjs # Production critical-path optimizer
 │   └── verify-build.mjs          # Asset and bundle checks
@@ -29,6 +30,12 @@ npm run dev
 npm run build
 npm run preview
 npm run verify
+```
+
+To regenerate the optimized real product photos from their ignored originals:
+
+```bash
+npm run import:additional-images
 ```
 
 To rerun the one-time image migration against another embedded source file:

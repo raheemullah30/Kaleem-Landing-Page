@@ -26,6 +26,7 @@ for (const reference of localReferences) {
 const imageTags = html.match(/<img\b[^>]*>/g) || [];
 const contentImages = imageTags.filter((tag) => tag.includes('.webp'));
 const missingDimensions = contentImages.filter((tag) => !/\bwidth="\d+"/.test(tag) || !/\bheight="\d+"/.test(tag));
+const missingAltText = contentImages.filter((tag) => !/\balt="[^"]+"/.test(tag));
 const eagerImages = contentImages.filter((tag) => tag.includes('loading="eager"'));
 const lazyImages = contentImages.filter((tag) => tag.includes('loading="lazy"'));
 const embeddedMedia = (html.match(/data:(?:image|video)\//g) || []).length;
@@ -45,6 +46,7 @@ const cssBytes = cssAsset
 const failures = [];
 if (missingReferences.length) failures.push(`Missing local references: ${missingReferences.join(', ')}`);
 if (missingDimensions.length) failures.push(`${missingDimensions.length} content images lack dimensions`);
+if (missingAltText.length) failures.push(`${missingAltText.length} content images lack descriptive alt text`);
 if (embeddedMedia) failures.push(`${embeddedMedia} image/video data URIs remain`);
 if (eagerImages.length !== 2) failures.push(`Expected 2 eager hero images, found ${eagerImages.length}`);
 if (!lazyImages.length) failures.push('No lazy-loaded images found');
@@ -59,6 +61,7 @@ const report = {
   eagerImages: eagerImages.length,
   lazyImages: lazyImages.length,
   missingDimensions: missingDimensions.length,
+  missingAltText: missingAltText.length,
   embeddedMedia,
   javascriptBytes,
   cssBytes,
